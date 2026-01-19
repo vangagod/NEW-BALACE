@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWBALACE</title>
+
+<style>
+@keyframes rgb {
+  0% { box-shadow: 0 0 15px red; }
+  33% { box-shadow: 0 0 15px lime; }
+  66% { box-shadow: 0 0 15px cyan; }
+  100% { box-shadow: 0 0 15px red; }
+}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#000;
+color:#fff;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+padding:15px;
+margin-bottom:15px;
+animation:rgb 4s infinite;
+}
+
+h1{
+text-align:center;
+background:linear-gradient(90deg,red,lime,cyan);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:10px;
+background:#111;
+color:#fff;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,red,lime,cyan);
+color:#000;
+font-weight:bold;
+font-size:16px;
+margin-top:10px;
+}
+
+.hidden{display:none;}
+.small{font-size:12px;opacity:.7;text-align:center;}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="login">
+  <h1>NEWBALACE</h1>
+  <div class="card">
+    <h3>🔐 Login</h3>
+    <input id="user" placeholder="Usuário">
+    <input id="pass" type="password" placeholder="Senha">
+    <button onclick="entrar()">ENTRAR</button>
+    <p id="erro" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="container hidden" id="painel">
+
+<h1>NEWBALACE</h1>
+<p class="small">Gerador inteligente de sensibilidade</p>
+
+<div class="card">
+<h3>⭐ Sensi dos Famosos</h3>
+<input id="famoso" placeholder="Nobru, Bak, Gaara FF, Suesa, White, YELLOW, Deusa">
+<button onclick="famoso()">Gerar</button>
+<p id="rf"></p>
+</div>
+
+<div class="card">
+<h3>🎲 Sensi Aleatória</h3>
+<button onclick="random()">Gerar</button>
+<p id="rr"></p>
+</div>
+
+<div class="card">
+<h3>🔫 Sensi por Arma</h3>
+<input id="arma" placeholder="MP40, XM8, UMP">
+<button onclick="arma()">Gerar</button>
+<p id="ra"></p>
+</div>
+
+<div class="card">
+<h3>📱 DPI Android</h3>
+<button onclick="dpi()">Gerar DPI</button>
+<p id="rd"></p>
+</div>
+
+<div class="card">
+<h3>🍎 Ciclos iPhone</h3>
+<button onclick="ciclo()">Gerar Ciclos</button>
+<p id="rc"></p>
+</div>
+
+<div class="card">
+<h3>🛠️ Concertador de Sensi</h3>
+<textarea id="texto" rows="3" placeholder="Escreva sua sensi"></textarea>
+<button onclick="arrumar()">ARRUMAR</button>
+<p id="rs"></p>
+</div>
+
+<button onclick="sair()">SAIR</button>
+
+</div>
+
+<script>
+const USER="admin";
+const PASS="1234";
+
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+function entrar(){
+let u=user.value,p=pass.value;
+if(u===USER && p===PASS){
+login.classList.add("hidden");
+painel.classList.remove("hidden");
+}else{
+erro.innerText="Usuário ou senha incorretos";
+}
+}
+
+function sair(){
+location.reload();
+}
+
+function famoso(){
+rf.innerText=famoso.value+" | Geral "+rand(95,100)+" RedDot "+rand(90,98);
+}
+
+function random(){
+rr.innerText="Geral "+rand(90,100)+" | RedDot "+rand(85,98)+" | AWM "+rand(45,60);
+}
+
+function arma(){
+ra.innerText=arma.value+" otimizada: "+rand(90,100);
+}
+
+function dpi(){
+rd.innerText="DPI ideal: "+rand(420,520);
+}
+
+function ciclo(){
+rc.innerText="Ciclo: "+rand(31,120);
+}
+
+function arrumar(){
+rs.innerText="Sensi ajustada ✔️ Geral 97 | RedDot 94 | 2x 86 | 4x 76";
+}
+</script>
+
+</body>
+</html>
